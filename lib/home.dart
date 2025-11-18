@@ -15,7 +15,7 @@ class _HomeState extends State<Home> {
     DateTime? chosenDateTime;
   late Color  changecolor;
   late String checktime;
-  late String checktime2;
+  
   late bool checkcolor;
     late bool _isRuning;
 
@@ -23,7 +23,7 @@ class _HomeState extends State<Home> {
   void initState() {
     super.initState();
     currentDateTime='';
-    checktime2='';
+   
     checktime='';
     _isRuning=true;
     changecolor=Colors.white;
@@ -36,16 +36,10 @@ class _HomeState extends State<Home> {
     },);
   }
   addTime(){
-DateTime now=DateTime.now();
+DateTime now=DateTime.now();//true flase 받아서 배경 색깔 바꾸기
         currentDateTime =("${now.year}-${now.month.toString().padLeft(2,'0')}--${now.day.toString().padLeft(2,'0')}- ${_weekdayTostring(now.weekday)} ${now.hour.toString().padLeft(2,'0')} ${now.minute.toString().padLeft(2,'0')} ${now.second.toString().padLeft(2,'0')}");
-        checktime2=("${now.hour.toString().padLeft(2,'0')}${now.minute.toString().padLeft(2,'0')}");
-          alram();
-          setState(() {});
-}
-
-alram(){
-
-  if(checktime2==checktime){
+      String checktime2=("${now.hour.toString().padLeft(2,'0')}${now.minute.toString().padLeft(2,'0')}");
+          if(checktime2==checktime){
          if(checkcolor==true){
           changecolor =Colors.orange;
           checkcolor=false;
@@ -56,8 +50,11 @@ alram(){
         }else{
           changecolor=Colors.white;
         }
+          setState(() {});
 }
-String _weekdayTostring(int weekday){
+
+
+String _weekdayTostring(int weekday){//날짜 한글로 띄우기
   String datename='';
   switch(weekday){
     case 1: datename = '월';
@@ -80,6 +77,7 @@ String _weekdayTostring(int weekday){
       ),
       body: Center(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('${currentDateTime}',
             style: TextStyle(
